@@ -1,0 +1,21 @@
+{
+  "name": "mobile-app-poc-mock",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prism mock server for mobile-app-poc. Sources OpenAPI spec from mobile-app-poc-api-spec repository.",
+  "apiSpecRepo": "https://github.com/m-miyawaki-m/mobile-app-poc-api-spec.git",
+  "scripts": {
+    "sync-spec": "node scripts/sync-spec.mjs",
+    "postsync-spec": "npm run bundle-spec",
+    "bundle-spec": "redocly bundle spec/openapi.yaml -o spec/openapi.bundled.yaml",
+    "mock": "prism mock spec/openapi.bundled.yaml --port 4010",
+    "mock:lan": "prism mock spec/openapi.bundled.yaml --port 4010 --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.28.1",
+    "@stoplight/prism-cli": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
